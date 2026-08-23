@@ -5,6 +5,7 @@ import Container from '@/components/Container/Container';
 import Heading from '@/components/Heading/Heading';
 
 import css from './page.module.css';
+import ExchangeForm from '@/components/ExchangeForm/ExchangeForm';
 
 export default function Home() {
   const isError = false;
@@ -13,14 +14,15 @@ export default function Home() {
     <main className={css.main}>
       <Section>
         <Container>
-          <Heading info title="What currencies do you want to exchange?🙂" />
+          {/* <Heading info title="What currencies do you want to exchange?🙂" />
 
           {isError && (
             <Heading
               error
               title="Something went wrong...😐 Check the data validity and try again!"
             />
-          )}
+          )} */}
+          <ExchangeForm />
         </Container>
       </Section>
     </main>

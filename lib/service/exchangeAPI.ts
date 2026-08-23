@@ -6,11 +6,27 @@ const instance = axios.create({
   baseURL: 'https://api.apilayer.com/exchangerates_data/',
   headers: { apikey: apiKey ?? '' },
 });
-
-export const exchangeCurrency = async (credentials) => {
+interface Credentials {
+  to: string;
+  from: string;
+  amount: number;
+}
+export interface ExchangeResponse {
+  to: string;
+  from: string;
+  amount: number;
+  rate: number;
+  result: number;
+}
+interface ExchangeData{
+  query: Credentials
+  info: {rate: number}
+  result: number
+}
+export const exchangeCurrency = async (credentials: Credentials): Promise<ExchangeResponse> => {
   const {
     data: { query, info, result },
-  } = await instance.get('/convert', {
+  } = await instance.get<ExchangeData>('/convert', {
     params: credentials,
   });
 
