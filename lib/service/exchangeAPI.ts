@@ -18,10 +18,10 @@ export interface ExchangeResponse {
   rate: number;
   result: number;
 }
-interface ExchangeData{
-  query: Credentials
-  info: {rate: number}
-  result: number
+interface ExchangeData {
+  query: Credentials;
+  info: { rate: number };
+  result: number;
 }
 export const exchangeCurrency = async (credentials: Credentials): Promise<ExchangeResponse> => {
   const {
@@ -33,7 +33,9 @@ export const exchangeCurrency = async (credentials: Credentials): Promise<Exchan
   return { ...query, rate: info.rate, result };
 };
 
-export const latestRates = async (baseCurrency) => {
+export type Rate = [string, number];
+
+export const latestRates = async (baseCurrency: string): Promise<Rate[]> => {
   const { data } = await instance.get(`/latest?symbols&base=${baseCurrency}`);
 
   return Object.entries(data.rates);

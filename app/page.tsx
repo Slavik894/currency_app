@@ -6,8 +6,11 @@ import Heading from '@/components/Heading/Heading';
 
 import css from './page.module.css';
 import ExchangeForm from '@/components/ExchangeForm/ExchangeForm';
+import ExchangeInfo from '@/components/ExchangeInfo/ExchangeInfo';
+import { useCurrencyStore } from '@/lib/stores/currencyStore';
 
 export default function Home() {
+  const exchangeInfo = useCurrencyStore((state) => state.exchangeInfo);
   const isError = false;
 
   return (
@@ -23,6 +26,7 @@ export default function Home() {
             />
           )} */}
           <ExchangeForm />
+          {exchangeInfo && <ExchangeInfo {...exchangeInfo} />}
         </Container>
       </Section>
     </main>
