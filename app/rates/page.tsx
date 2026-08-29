@@ -38,6 +38,7 @@ export default function RatesPage() {
         <Container>
           {filteredRates.length > 0 && <RatesList rates={filteredRates} />}
           <Heading
+          
             info
             bottom
             title={

@@ -2,7 +2,7 @@ import styles from './RatesList.module.css';
 
 interface Rate {
   key: string;
-  value: number;
+  value: string;
 }
 
 interface RatesListProps {
