@@ -1,7 +1,5 @@
 import axios from 'axios';
 
-// results[0].annotations.currency.iso_code
-
 interface Result{
   annotations: {
     currency:{
@@ -9,11 +7,9 @@ interface Result{
     }
   }
 }
-
 interface OpenCageDataResponse{
   results: Result[]
 }
-
 interface UserCoordinates{
   latitude: number;
   longitude: number;
