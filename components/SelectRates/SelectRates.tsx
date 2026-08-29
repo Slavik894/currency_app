@@ -1,12 +1,9 @@
-import Select, { SingleValue } from 'react-select';
+import Select from 'react-select';
 
-import symbols from './symbols.json';
-
-import './ReactSelect.css';
 import styles from './SelectRates.module.css';
 
-export default function SelectRates({ baseCurrency }) {
-  const handleChange = (selectedOption: SingleValue<OptionType>) => {};
+export default function SelectRates({}) {
+  
 
   return (
     <div className={styles.box}>

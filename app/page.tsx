@@ -2,7 +2,6 @@
 
 import Section from '@/components/Section/Section';
 import Container from '@/components/Container/Container';
-import Heading from '@/components/Heading/Heading';
 
 import css from './page.module.css';
 import ExchangeForm from '@/components/ExchangeForm/ExchangeForm';
@@ -11,7 +10,6 @@ import { useCurrencyStore } from '@/lib/stores/currencyStore';
 
 export default function Home() {
   const exchangeInfo = useCurrencyStore((state) => state.exchangeInfo);
-  const isError = false;
 
   return (
     <main className={css.main}>
